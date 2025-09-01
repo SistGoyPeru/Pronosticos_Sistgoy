@@ -1,0 +1,37 @@
+        local=Filtro["Local"].to_list()
+        visita=Filtro["Visita"].to_list()
+        
+        if len(local)>0:
+          for i in range(len(local)):
+            st.markdown("### "+local[i]+" vs "+visita[i])
+            total1,total2=st.columns(2,gap='large')
+            with total1:
+              st.markdown("**Fuerza Ofensiva Local:** "+format(Ligas.fuerzaOfensivaLocal(local[i]),'.2f'))
+              st.markdown("**Fuerza Defensiva Local:** "+format(Ligas.fuerzaDefensivaLocal(local[i]),'.2f'))
+              st.markdown("**Fuerza Promedio Local:** "+format(Ligas.fuerzaPromedioLocal(local[i],visita[i]),'.2f'))
+
+            with total2:
+              st.markdown("**Fuerza Ofensiva Visita:** "+format(Ligas.fuerzaOfensivaVisita(visita[i]),'.2f'))
+              st.markdown("**Fuerza Defensiva Visita:** "+format(Ligas.fuerzaDefensivaVisita(visita[i]),'.2f'))  
+              st.markdown("**Fuerza Promedio Visita:** "+format(Ligas.fuerzaPromedioVisita(local[i],visita[i]),'.2f'))
+            
+            st.markdown("**Probabilidades de Resultado ( 1-X-2 ):**")
+            st.bar_chart({"1":Ligas.VictoriaLocal(local[i],visita[i])*100,"X":Ligas.EmpateResultado(local[i],visita[i])*100,"2":Ligas.VictoriaVisita(local[i],visita[i])*100},horizontal=True)
+            c1,c2,c3=st.columns(3,gap='large')
+            with c1:
+              st.metric("Kpi Victoria Local",format(1/Ligas.VictoriaLocal(local[i],visita[i]),'.2f'))
+            with c2:
+              st.metric("Kpi Empate",format(1/Ligas.EmpateResultado(local[i],visita[i]),'.2f'))
+            with c3:
+              st.metric("Kpi Victoria Visita",format(1/Ligas.VictoriaVisita(local[i],visita[i]),'.2f'))
+            
+            st.markdown("**Doble Opòrtunidad:**")
+            st.bar_chart({"1X":Ligas.VictoriaLocal(local[i],visita[i])*100+Ligas.EmpateResultado(local[i],visita[i])*100,"2X":Ligas.EmpateResultado(local[i],visita[i])*100+Ligas.VictoriaVisita(local[i],visita[i])*100,"12":Ligas.VictoriaVisita(local[i],visita[i])*100+Ligas.VictoriaLocal(local[i],visita[i])*100},horizontal=True)
+            c1,c2,c3=st.columns(3,gap='large')
+            with c1:
+              st.metric("Kpi 1X",format(1/(Ligas.VictoriaLocal(local[i],visita[i])+Ligas.EmpateResultado(local[i],visita[i])),'.2f'))
+            with c2:
+              st.metric("Kpi 2X",format(1/(Ligas.EmpateResultado(local[i],visita[i])+Ligas.VictoriaVisita(local[i],visita[i])),'.2f'))  
+            with c3:
+              st.metric("Kpi 12",format(1/(Ligas.VictoriaVisita(local[i],visita[i])+Ligas.VictoriaLocal(local[i],visita[i])),'.2f'))  
+            
